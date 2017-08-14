@@ -29,9 +29,10 @@
 
         区块链平台可以防止双花（即重复支付的问题，在一个区块中不可以对一个用户余额、或类似比特币未花费交易UTXO 操作两次）问题的。阿尔山区块链平台的默认出区块时间是2s，BaaS 平台preview版本提供的样例智能合约可以执行简单的用户转账操作，如果在2s内连续转账超过一次，为避免双花现象，区块链系统返回系统错误如下：
 
-```
-{"Message":"{\"result\":\"9ccdb692de53549f64ad643334b3f508b2f4904a0d8c9d54bbcbdf3098819c3d\"}"}{"Code":1,"Message":"Internal server failure: hiro response with failure"}
-```
+        ```
+        {"Message":"{\"result\":\"9ccdb692de53549f64ad643334b3f508b2f4904a0d8c9d54bbcbdf3098819c3d
+        \"}"}{"Code":1,"Message":"Internal server failure: hiro response with failure"}
+        ```
 
     + 部署手册
         * 登录[青云web管理终端](https://console.qingcloud.com)
