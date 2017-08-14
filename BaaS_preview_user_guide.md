@@ -250,9 +250,9 @@
                    }
                    ```
 
-                  * [测试脚本下载地址](https://github.com/arxanfintech/anychain-baymax/blob/master/Downloads/baas_preview_v1.0_scripts.tgz)       
+                  * [测试脚本下载地址](https://raw.githubusercontent.com/arxanfintech/anychain-baymax/master/Downloads/baas_preview_v1.0_scripts.tgz)       
 
-                  * [测试脚本MD5文件下载地址](https://github.com/arxanfintech/anychain-baymax/blob/master/Downloads/baas_preview_v1.0_scripts.md5)       
+                  * [测试脚本MD5文件下载地址](https://raw.githubusercontent.com/arxanfintech/anychain-baymax/master/Downloads/baas_preview_v1.0_scripts.md5)       
 
                   * 脚本使用方法:
                       - 下载测试脚本，并使用`tar xzvf baas_preview_v1.0_scripts.tgz`解压压缩包。
