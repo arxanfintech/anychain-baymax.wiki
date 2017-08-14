@@ -209,68 +209,73 @@
                     "payload_size": "交易量大小"，
                   }
                   ```
-        * 执行脚本，方便测试API的可用性，脚本内容如下:
+                  * 执行下列测试脚本，可以帮助您测试区块链API的可用性，内容如下:
 
-        ```
-        #!/bin/bash
-        method="$1"
-        # replace IP-ADDRESS with your vpn private IP or public IP
-        addr="http://外网IP:8003"
-        if [ "$method" == "invoke" ];then
-          curl -XPOST ${addr}/api/v1/blockchain/invoke  -d@invoke.json; echo
-        elif [ "$method" == "query" ]; then
-          curl -XPOST ${addr}/api/v1/blockchain/query  -d@query.json; echo
-        elif [ "$method" == "querytxn" ]; then
-          curl -XPOST ${addr}/api/v1/blockchain/transaction/"$2"; echo
-        else
-          echo "invalid method， must be one of [query，invoke，querytxn]."
-          exit -1
-        fi
-        ```
+                  ```
+                  #!/bin/bash
+                  method="$1"
+                  # replace IP-ADDRESS with your vpn private IP or public IP
+                  addr="http://外网IP:8003"
+                  if [ "$method" == "invoke" ];then
+                    curl -XPOST ${addr}/api/v1/blockchain/invoke  -d@invoke.json; echo
+                  elif [ "$method" == "query" ]; then
+                    curl -XPOST ${addr}/api/v1/blockchain/query  -d@query.json; echo
+                  elif [ "$method" == "querytxn" ]; then
+                    curl -XPOST ${addr}/api/v1/blockchain/transaction/"$2"; echo
+                  else
+                    echo "invalid method， must be one of [query，invoke，querytxn]."
+                    exit -1
+                  fi
+                  ```
 
-        *  query.json内容如下:
+                  *  query.json内容如下:
 
-        ```
-        {
-            "payload": {
-                "chaincode_id": "mycc"，
-                "args": ["query"， "a"]
-            }
-        }
-        ```
+                  ```
+                  {
+                      "payload": {
+                          "chaincode_id": "mycc"，
+                          "args": ["query"， "a"]
+                      }
+                  }
+                  ```
 
-        * invoke.json内容如下:
+                  * invoke.json内容如下:
 
-        ```
-        {
-            "payload": {
-                "chaincode_id": "mycc"，
-                "args": ["invoke"， "a"， "b"， "1"]
-            }
-         }
-         ```
+                  ```
+                  {
+                      "payload": {
+                          "chaincode_id": "mycc"，
+                          "args": ["invoke"， "a"， "b"， "1"]
+                      }
+                   }
+                   ```
 
-        * [脚本下载地址](https://github.com/arxanfintech/anychain-baymax/blob/master/Downloads/scripts.tar.gz)       
+                  * [测试脚本下载地址](https://github.com/arxanfintech/anychain-baymax/blob/master/Downloads/baas_preview_v1.0_scripts.tgz)       
 
-        * 脚本使用方法:
+                  * [测试脚本MD5文件下载地址](https://github.com/arxanfintech/anychain-baymax/blob/master/Downloads/baas_preview_v1.0_scripts.md5)       
 
-        ```
-        $ ./bciq.sh  query 外网IP
+                  * 脚本使用方法:
+                      - 下载测试脚本，并使用`tar xzvf baas_preview_v1.0_scripts.tgz`解压压缩包。
 
-        {"Message":"{\"result\":\"93\"}"}
+                      - 执行脚本进行测试
+                          ```
+                          $ cd baas_preview_scripts
+                          $ ./bciq.sh  query 外网IP
 
-        $ ./bciq.sh  invoke 外网IP
+                          {"Message":"{\"result\":\"93\"}"}
 
-        {"Message":"{\"result\":\"72b9c26c52e36e1824ca82901e0973de5081e7e8278a321c3c3f4bb719edf934\"}"}
+                          $ ./bciq.sh  invoke 外网IP
 
-        $ ./bciq.sh  query 外网IP
+                          {"Message":"{\"result\":\"72b9c26c52e36e1824ca82901e0973de5081e7e8278a321c3c3f4bb719edf934\"}"}
 
-        {"Message":"{\"result\":\"92\"}"}
+                          $ ./bciq.sh  query 外网IP
 
-        $ ./bciq.sh querytxn 外网IP 72b9c26c52e36e1824ca82901e0973de5081e7e8278a321c3c3f4bb719edf934
+                          {"Message":"{\"result\":\"92\"}"}
 
-        {"Message":"       {\"channel_id\":\"mychannel\"，\"chaincode_id\":\"230sg26xgo:\"，\"transaction_id\":\"72b9c26c52e36e1824ca82901e0973de5081e7e8278a321c3c3f4bb719edf934\"，\"timestamp\":{\"seconds\":1501762390，\"nanos\":24401339}，\"creator_id\":\"CgdPcmcxTVNQEq4GLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNMRENDQWRLZ0F3SUJBZ0lSQUtaSGhlQ1pQRStHTUxSVjJXWEJyMTB3Q2dZSUtvWkl6ajBFQXdJd2NERUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhHVEFYQmdOVkJBb1RFRzl5WnpFdVpYaGhiWEJzWlM1amIyMHhHVEFYQmdOVkJBTVRFRzl5Clp6RXVaWGhoYlhCc1pTNWpiMjB3SGhjTk1UY3dOREl5TVRJd01qVTJXaGNOTWpjd05ESXdNVEl3TWpVMldqQmIKTVFzd0NRWURWUVFHRXdKVlV6RVRNQkVHQTFVRUNCTUtRMkZzYVdadmNtNXBZVEVXTUJRR0ExVUVCeE1OVTJGdQpJRVp5WVc1amFYTmpiekVmTUIwR0ExVUVBd3dXVlhObGNqRkFiM0puTVM1bGVHRnRjR3hsTG1OdmJUQlpNQk1HCkJ5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCRlVLdU5DbGl3VjlFNHRtU2JXV2QzdHYvNFpFNms0Q0dJaVkKYUtOSmpIWUk2WVZqbFRNRWwyTnJzU1djT01aMWF5cys5eEoyRXdqc1F2RGFpWkJuSlBlallqQmdNQTRHQTFVZApEd0VCL3dRRUF3SUZvREFUQmdOVkhTVUVEREFLQmdnckJnRUZCUWNEQVRBTUJnTlZIUk1CQWY4RUFqQUFNQ3NHCkExVWRJd1FrTUNLQUlLSXRyelZyS3F0WGt1cFQ0MTltL003eDEvR3FLem9ya3R2NytXcEVqcUpxTUFvR0NDcUcKU000OUJBTUNBMGdBTUVVQ0lRRDNoc0hTMURTOU94N3RxNDZwN3gwUVdQOXljKytNN1hBN1BSZjhMN3dYL1FJZwpVMExkSVhKcmh4QVhYMjl0Qy9xRzJRR1BBNFQ1UVRDS1paY1ZOYUFUL0xRPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==\"，\"payload_size\":2040}"}
-        ```
+                          $ ./bciq.sh querytxn 外网IP 72b9c26c52e36e1824ca82901e0973de5081e7e8278a321c3c3f4bb719edf934
+
+                          {"Message":"       {\"channel_id\":\"mychannel\"，\"chaincode_id\":\"230sg26xgo:\"，\"transaction_id\":\"72b9c26c52e36e1824ca82901e0973de5081e7e8278a321c3c3f4bb719edf934\"，\"timestamp\":{\"seconds\":1501762390，\"nanos\":24401339}，\"creator_id\":\"CgdPcmcxTVNQEq4GLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNMRENDQWRLZ0F3SUJBZ0lSQUtaSGhlQ1pQRStHTUxSVjJXWEJyMTB3Q2dZSUtvWkl6ajBFQXdJd2NERUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhHVEFYQmdOVkJBb1RFRzl5WnpFdVpYaGhiWEJzWlM1amIyMHhHVEFYQmdOVkJBTVRFRzl5Clp6RXVaWGhoYlhCc1pTNWpiMjB3SGhjTk1UY3dOREl5TVRJd01qVTJXaGNOTWpjd05ESXdNVEl3TWpVMldqQmIKTVFzd0NRWURWUVFHRXdKVlV6RVRNQkVHQTFVRUNCTUtRMkZzYVdadmNtNXBZVEVXTUJRR0ExVUVCeE1OVTJGdQpJRVp5WVc1amFYTmpiekVmTUIwR0ExVUVBd3dXVlhObGNqRkFiM0puTVM1bGVHRnRjR3hsTG1OdmJUQlpNQk1HCkJ5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCRlVLdU5DbGl3VjlFNHRtU2JXV2QzdHYvNFpFNms0Q0dJaVkKYUtOSmpIWUk2WVZqbFRNRWwyTnJzU1djT01aMWF5cys5eEoyRXdqc1F2RGFpWkJuSlBlallqQmdNQTRHQTFVZApEd0VCL3dRRUF3SUZvREFUQmdOVkhTVUVEREFLQmdnckJnRUZCUWNEQVRBTUJnTlZIUk1CQWY4RUFqQUFNQ3NHCkExVWRJd1FrTUNLQUlLSXRyelZyS3F0WGt1cFQ0MTltL003eDEvR3FLem9ya3R2NytXcEVqcUpxTUFvR0NDcUcKU000OUJBTUNBMGdBTUVVQ0lRRDNoc0hTMURTOU94N3RxNDZwN3gwUVdQOXljKytNN1hBN1BSZjhMN3dYL1FJZwpVMExkSVhKcmh4QVhYMjl0Qy9xRzJRR1BBNFQ1UVRDS1paY1ZOYUFUL0xRPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==\"，\"payload_size\":2040}"}
+                          ```
 
     + 联系方式
       * 邮箱: dev@arxanfintech.com
